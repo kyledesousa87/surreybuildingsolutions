@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surrey Building Solutions | Bespoke Joinery &amp; High-End Renovations in Surrey</title>
+<meta name="description" content="Surrey Building Solutions: bespoke joinery, full house renovations and general repairs, finished to an exceptional standard across Surrey.">
+<style>
+  :root {
+    --red: #d7262e;
+    --red-dark: #b01c23;
+    --black: #0e0e0f;
+    --g900: #18181a;
+    --g700: #3a3a3d;
+    --g500: #77777c;
+    --g300: #c9c9cd;
+    --g100: #f2f2f3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--g900); background: #fff; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  .label { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+  .label::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+  h2 { font-size: clamp(34px, 4.5vw, 58px); margin: 18px 0 22px; }
+  .red { color: var(--red); }
+
+  /* Header */
+  header { position: fixed; inset: 0 0 auto; z-index: 20; background: rgba(14,14,15,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; }
+  .logo b { display: grid; place-items: center; width: 40px; height: 40px; background: var(--red); font-size: 15px; letter-spacing: 0; }
+  .logo small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .3em; color: var(--g300); }
+  nav { display: flex; align-items: center; gap: 34px; }
+  nav a { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--g300); transition: color .2s; }
+  nav a:hover, nav a:focus-visible { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; background: var(--red); color: #fff !important; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--red); transition: background .2s, border-color .2s, transform .2s; }
+  .btn:hover, .btn:focus-visible { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+  .btn.outline { background: transparent; border-color: rgba(255,255,255,.5); }
+  .btn.outline:hover, .btn.outline:focus-visible { background: #fff; border-color: #fff; color: var(--black) !important; }
+  header .btn { padding: 11px 20px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(100vh, 920px); display: flex; align-items: flex-end; padding: 160px 0 90px; color: #fff; background: var(--black) url("images/hero.jpg") center / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,14,15,.94) 0%, rgba(14,14,15,.75) 45%, rgba(14,14,15,.25) 100%); }
+  .hero .wrap { position: relative; width: 100%; }
+  .hero h1 { font-size: clamp(46px, 7.5vw, 104px); max-width: 12ch; margin: 22px 0 26px; }
+  .hero p { max-width: 50ch; font-size: 19px; color: var(--g300); }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 64px; margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.15); }
+  .stats strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .stats span { font-size: 14px; color: var(--g500); }
+
+  section { padding: 130px 0; }
+
+  /* About */
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+  .about figure { position: relative; }
+  .about figure img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .about figure::after { content: ""; position: absolute; z-index: -1; right: -22px; bottom: -22px; width: 60%; height: 60%; background: var(--red); }
+  .about p { color: var(--g700); }
+  .about p + p { margin-top: 18px; }
+  .ticks { list-style: none; margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .ticks li { position: relative; padding-left: 26px; font-weight: 600; font-size: 15px; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 2px; background: var(--red); }
+
+  /* Services */
+  .services { background: var(--g100); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 60px; }
+  .head p { max-width: 42ch; color: var(--g700); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,.12); }
+  .card .img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .card:hover img { transform: scale(1.06); }
+  .card .num { position: absolute; left: 0; bottom: 0; background: var(--red); color: #fff; font-weight: 800; padding: 10px 16px; font-size: 14px; }
+  .card .body { padding: 34px 32px 38px; border-bottom: 3px solid transparent; flex: 1; transition: border-color .3s; }
+  .card:hover .body { border-color: var(--red); }
+  .card h3 { font-size: 26px; margin-bottom: 12px; }
+  .card p { color: var(--g700); font-size: 16px; }
+  .card ul { list-style: none; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--g900); }
+  .card li { padding: 10px 0; border-top: 1px solid #e4e4e6; }
+
+  /* Feature band */
+  .band { position: relative; padding: 170px 0; color: #fff; background: var(--black) url("images/kitchen.jpg") center / cover no-repeat fixed; }
+  .band::before { content: ""; position: absolute; inset: 0; background: rgba(14,14,15,.72); }
+  .band .wrap { position: relative; max-width: 980px; text-align: center; }
+  .band blockquote { font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .band cite { display: block; margin-top: 28px; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+
+  /* Process */
+  .process { background: var(--black); color: #fff; }
+  .process .head p { color: var(--g500); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--g700); border: 2px solid var(--g700); counter-reset: s; }
+  .steps div { background: var(--g900); padding: 40px 32px 44px; transition: background .3s; }
+  .steps div:hover { background: var(--red); }
+  .steps div::before { counter-increment: s; content: "0" counter(s); display: block; font-size: 54px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--g500); margin-bottom: 26px; }
+  .steps div:hover::before { -webkit-text-stroke-color: #fff; }
+  .steps h3 { font-size: 22px; margin-bottom: 10px; }
+  .steps p { color: var(--g300); font-size: 15px; }
+
+  /* Contact */
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 90px; align-items: start; }
+  .contact p { color: var(--g700); max-width: 46ch; }
+  .contact .btn { margin-top: 36px; }
+  .info { background: var(--g100); padding: 18px 44px; border-top: 4px solid var(--red); }
+  .info div { padding: 24px 0; border-bottom: 1px solid #dcdcdf; }
+  .info div:last-child { border-bottom: 0; }
+  .info dt { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--g500); }
+  .info dd { margin-top: 6px; font-size: 21px; font-weight: 700; overflow-wrap: anywhere; }
+  .info dd a { text-decoration: none; transition: color .2s; }
+  .info dd a:hover, .info dd a:focus-visible { color: var(--red); }
+  .info address { font-style: normal; }
+
+  /* Digital business card */
+  .vcard { background: var(--g100); }
+  .vcard .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 80px; align-items: center; }
+  .vcard p { color: var(--g700); max-width: 44ch; }
+  .vcard .btn { margin-top: 34px; }
+  .bizcard { display: grid; grid-template-columns: 1fr auto; background: var(--black); color: #fff; border-left: 8px solid var(--red); box-shadow: 0 30px 60px rgba(0,0,0,.25); aspect-ratio: 85 / 55; }
+  .bizcard .front { padding: 38px 36px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .bizcard .name { max-width: none; color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+  .bizcard .tag { margin: 6px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .bizcard ul { list-style: none; font-size: 14px; color: var(--g300); }
+  .bizcard li { padding: 3px 0; overflow-wrap: anywhere; }
+  .bizcard a { text-decoration: none; }
+  .bizcard a:hover, .bizcard a:focus-visible { color: #fff; }
+  .bizcard .qr { background: #fff; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .bizcard .qr img { width: 170px; height: 170px; image-rendering: pixelated; }
+  .bizcard .qr span { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--black); }
+
+  footer { background: var(--black); color: var(--g500); font-size: 13px; padding: 40px 0; border-top: 4px solid var(--red); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; scroll-behavior: auto !important; } .band { background-attachment: scroll; } }
+
+  @media (max-width: 960px) {
+    nav a:not(.btn) { display: none; }
+    .logo span { display: none; }
+    .about .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 60px; }
+    .about figure::after { right: -12px; bottom: -12px; }
+    .cards { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .head { flex-direction: column; align-items: start; }
+    .stats { grid-template-columns: 1fr; gap: 18px; margin-top: 56px; }
+    section { padding: 90px 0; }
+    .band { padding: 110px 0; background-attachment: scroll; }
+    .info { padding: 10px 26px; }
+    .vcard .wrap { grid-template-columns: 1fr; gap: 50px; }
+    .bizcard { grid-template-columns: 1fr; aspect-ratio: auto; }
+    .bizcard .front { gap: 28px; }
+    header .btn { padding: 9px 14px; font-size: 12px; letter-spacing: .04em; }
+  }
+  @media (max-width: 560px) {
+    .steps, .ticks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Surrey Building Solutions home">
+      <b>SBS</b>
+      <span>Surrey Building<small>Solutions</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#card">Card</a>
+      <a class="btn" href="tel:+447940136526">07940 136526</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <span class="label">Joinery &middot; Renovation &middot; Repairs</span>
+      <h1>Crafted for <span class="red">exceptional</span> homes.</h1>
+      <p>Bespoke joinery, complete renovations and meticulous repairs across Surrey, finished to the standard your home deserves.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Arrange a consultation &rarr;</a>
+        <a class="btn outline" href="#services">Our services</a>
+      </div>
+      <div class="stats">
+        <div><strong>Bespoke</strong><span>Designed for your space</span></div>
+        <div><strong>High-end finish</strong><span>Detail in every joint</span></div>
+        <div><strong>Surrey based</strong><span>Local, trusted, personal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <figure>
+        <img src="images/craft.jpg" alt="Craftsman cutting a joint with a chisel and mallet" loading="lazy">
+      </figure>
+      <div>
+        <span class="label">About us</span>
+        <h2>Built by hand. Finished without compromise.</h2>
+        <p>Surrey Building Solutions is a specialist building company serving discerning homeowners across Surrey. We focus on the details others overlook: the perfect shadow gap, the flawless paint line, the joint you cannot find.</p>
+        <p>From a single handmade wardrobe to the complete renovation of a period property, every project is led personally and finished to the highest standard.</p>
+        <ul class="ticks">
+          <li>Bespoke joinery</li>
+          <li>Full renovations</li>
+          <li>Period properties</li>
+          <li>Tidy, respectful sites</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">What we do</span>
+          <h2>Three disciplines.<br>One standard.</h2>
+        </div>
+        <p>Whatever the size of the job, the same care, skill and eye for finish goes into every project.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="img"><img src="images/joinery.jpg" alt="Joiner using a hand plane on timber" loading="lazy"><span class="num">01</span></div>
+          <div class="body">
+            <h3>Bespoke Joinery</h3>
+            <p>Handcrafted pieces designed for your space and built to last for generations.</p>
+            <ul>
+              <li>Fitted wardrobes &amp; dressing rooms</li>
+              <li>Libraries, shelving &amp; media walls</li>
+              <li>Staircases &amp; balustrades</li>
+              <li>Panelling, doors &amp; architraves</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="images/living.jpg" alt="Modern living room with fluted timber wall panelling" loading="lazy"><span class="num">02</span></div>
+          <div class="body">
+            <h3>House Renovation</h3>
+            <p>Complete transformations managed from first drawing to final handover.</p>
+            <ul>
+              <li>Whole-house refurbishments</li>
+              <li>Kitchens &amp; bathrooms</li>
+              <li>Period property restoration</li>
+              <li>Layout changes &amp; internal alterations</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="images/repairs.jpg" alt="Plasterer skimming an interior wall" loading="lazy"><span class="num">03</span></div>
+          <div class="body">
+            <h3>General Repairs</h3>
+            <p>Prompt, careful repairs carried out with the same eye for finish.</p>
+            <ul>
+              <li>Plastering &amp; decorating</li>
+              <li>Flooring &amp; skirting</li>
+              <li>Windows, doors &amp; ironmongery</li>
+              <li>Ongoing property maintenance</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Our philosophy">
+    <div class="wrap">
+      <blockquote>Quality is never an accident. It is the result of care, skill and attention at every stage.</blockquote>
+      <cite>Surrey Building Solutions</cite>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">How we work</span>
+          <h2>A clear, considered process.</h2>
+        </div>
+        <p>No surprises. Just clear communication from the first visit to the final walk-through.</p>
+      </div>
+      <div class="steps">
+        <div><h3>Consultation</h3><p>We visit your home, listen to your ideas and understand how you live.</p></div>
+        <div><h3>Design &amp; Quote</h3><p>Clear drawings, material choices and a detailed, transparent quotation.</p></div>
+        <div><h3>Craft</h3><p>Skilled tradespeople, tidy sites and regular updates throughout.</p></div>
+        <div><h3>Handover</h3><p>A thorough final inspection, so every detail is exactly right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vcard" id="card">
+    <div class="wrap">
+      <div>
+        <span class="label">Digital business card</span>
+        <h2>Scan to save our details.</h2>
+        <p>Point your phone camera at the code and our contact card opens straight away, ready to save to your contacts. No app needed.</p>
+        <a class="btn" href="contact.vcf" download="Kyle-DS-Surrey-Building-Solutions.vcf">Save contact &darr;</a>
+      </div>
+      <div class="bizcard" aria-label="Business card">
+        <div class="front">
+          <div class="logo"><b>SBS</b><span>Surrey Building<small>Solutions</small></span></div>
+          <div>
+            <p class="name">Kyle DS</p>
+            <p class="tag">Bespoke Joinery &middot; Renovation &middot; Repairs</p>
+          </div>
+          <ul>
+            <li><a href="tel:+447940136526">07940 136526</a></li>
+            <li><a href="mailto:info@surreybuildingsolutions.com">info@surreybuildingsolutions.com</a></li>
+            <li>74 Church Rd, KT15 1SE</li>
+            <li>surreybuildingsolutions.com</li>
+          </ul>
+        </div>
+        <div class="qr">
+          <img src="images/qr.svg" alt="QR code containing the Surrey Building Solutions contact card" width="200" height="200">
+          <span>Scan me</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <span class="label">Get in touch</span>
+        <h2>Let&rsquo;s talk about your project.</h2>
+        <p>Whether you are planning a full renovation or need a trusted craftsman for a single piece, we would be delighted to hear from you.</p>
+        <a class="btn" href="mailto:info@surreybuildingsolutions.com?subject=Project%20enquiry">Email us &rarr;</a>
+      </div>
+      <dl class="info">
+        <div><dt>Telephone</dt><dd><a href="tel:+447940136526">07940 136526</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@surreybuildingsolutions.com">info@surreybuildingsolutions.com</a></dd></div>
+        <div><dt>Address</dt><dd><address>74 Church Rd<br>KT15 1SE</address></dd></div>
+        <div><dt>Area covered</dt><dd>Surrey &amp; surrounding counties</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Surrey Building Solutions. All rights reserved.</span>
+    <span>Photography via <a href="https://www.pexels.com">Pexels</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
